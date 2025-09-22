@@ -1,0 +1,131 @@
+<div class="row text-center">
+    <div class="col-12 m-3">
+        <h2>Example of *ngfor vs for</h2>
+    </div>
+
+</div>
+
+<div class="row text-center">
+    <div class="col-4">
+        <select name="" id="" class="p-2">
+            <!--<option [value]="emp.empNo" *ngFor = "let emp of employes">
+              {{emp.empName}} - {{emp.empEmail}}
+            </option>-->
+            @for(emp of employes; track emp;){
+                <option [value]="emp.empNo" >
+              {{emp.empName}} - {{emp.empEmail}}
+            </option>
+            }
+            
+        </select>
+    </div>
+    <div class="col-6">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>No</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!--<tr *ngFor="let emp of employes">
+                    <td>{{emp.empName}}</td>
+                    <td>{{emp.empNo}}</td>
+                    <td>{{emp.empEmail}}</td>
+                    <td>{{emp.empDept}}</td>
+                </tr>-->
+                @for(emp of employes; track emp; let f = $first, l = $last, e = $even){
+                @if(f == true){
+                    <tr style="color: red;">
+                    <td>{{emp.empName}}</td>
+                    <td>{{emp.empNo}}</td>
+                    <td>{{emp.empEmail}}</td>
+                    <td>{{emp.empDept}}</td>
+                </tr>
+                }
+
+                @else if(l == false){
+                    <tr style="color: green;">
+                    <td>{{emp.empName}}</td>
+                    <td>{{emp.empNo}}</td>
+                    <td>{{emp.empEmail}}</td>
+                    <td>{{emp.empDept}}</td>
+                </tr>
+                }
+
+                @else {
+                    <tr style="color: transparent;">
+                    <td>{{emp.empName}}</td>
+                    <td>{{emp.empNo}}</td>
+                    <td>{{emp.empEmail}}</td>
+                    <td>{{emp.empDept}}</td>
+                </tr>
+                }
+             }
+            </tbody>
+        </table>
+
+    </div>
+    <div class="col-2">
+        <ul>
+            <!--<li *ngFor="let company of companyList">
+                {{company}}
+            </li>-->
+            @for(company of companyList; track company; let f = $first, l = $last, e = $even){
+            @if(f == true){
+            <li style="background-color: red;">
+                {{company}}
+            </li>
+            }
+
+            @else if(l == true){
+                <li style="background-color: pink;">
+                {{company}}
+            </li>
+            }
+            @else {
+                <li style="background-color: yellow;">
+                {{company}}
+            </li>
+            }
+    
+            }
+
+            @empty {
+                No company Found!
+            }
+        </ul>
+        
+    </div>
+</div>
+
+<hr>
+
+<div class="row text-center">
+    <div class="col-8">
+        <!--<button class="btn btn-success m-1" *ngFor="let company of companyList">
+            {{company}}
+        </button>-->
+        @for(company of companyList; track company;){
+            <button class="btn btn-success m-1" >
+            {{company}}
+        </button>
+        }
+    </div>
+    <div class="col-4">
+        <!--<div *ngFor="let company of companyList">
+            {{company}}
+        </div>-->
+        @for(company of companyList; track company;){
+            <div >
+            {{company}}
+        </div>
+        }
+
+    </div>
+    <div class="col-4">
+
+    </div>
+</div>

@@ -1,0 +1,33 @@
+<div align="center">
+    <h4>One way Data Binding</h4>
+    <div>
+        <p>1. Interpolation</p>
+        <p><b>{{topic}}</b> from {{name}}</p>
+    </div>
+
+    <div>
+        <p>2. Property Binding</p>
+        <input type="text" name="" id="" [value]="topic">
+    </div>
+
+    <div style="height: 280px; width: 280px; border: 2px solid red;">
+        <img [src]="image" alt="">
+    </div>
+
+    <div>
+        <p>3. Event Binding</p>
+        <button (click) = "onSave()">Save</button>
+        <select (change)="onChange()">
+            <option value="country">country</option>
+            <option value="pakistan">pakistan</option>
+            <option value="canada">canada</option>
+            <option value="saudia">saudia</option>
+        </select>
+    </div>
+
+    <h4>Two way Data Binding!</h4>
+    <div>
+        <input type="text" [(ngModel)] = "random">
+        {{random}}
+    </div>
+</div>

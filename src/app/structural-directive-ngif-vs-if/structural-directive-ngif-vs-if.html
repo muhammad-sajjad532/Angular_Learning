@@ -1,0 +1,52 @@
+<div class="row text-center">
+    <div class="col-12 m-3">
+        <h2>Example of *ngif vs if</h2>
+    </div>
+
+</div>
+
+<div class="row text-center">
+    <div class="col-4">
+        <div>
+            <input type="checkbox" (click)="onClick()">Terms and Conditions
+        </div>
+        <!--<div *ngIf="isChecked">
+            <button class="btn btn-success">Submit</button>
+        </div>-->
+        @if(isChecked) {
+            <button class="btn btn-success">Submit</button>
+        }
+    </div>
+    <div class="col-4">
+        <!--<div class="m-2" *ngIf="isInputBox">
+            <input type="text" value="Angular is Awesome"/>
+        </div>-->
+        @if(isInputBox){
+        <div class="m-2">
+            <input type="text" value="Angular is Awesome"/>
+        </div>
+        }
+        <button class="btn btn-primary m-2" (click)="showField()">Show</button>
+        <button class="btn btn-danger m-2" (click)="hideField()">Hide</button>
+
+    </div>
+    <div class="col-4">
+        <div>
+            <input type="text" class="m-1" [(ngModel)]="input1">
+            <input type="text" [(ngModel)]="input2">
+        </div>
+        <!--<div *ngIf="input1 !== input2">
+            <h4>Both values are not same</h4>
+        </div>
+        <div *ngIf="input1 == input2">
+            <h4>Both values are same</h4>
+        </div>-->
+        @if(input1 !== input2){
+            <p>Both values are not same</p>
+        }
+        @else{
+            <p>Both values are same</p>
+        }
+        
+    </div>
+</div>
